@@ -4,6 +4,17 @@ A modern, responsive Indian outdoor adventure and expedition booking web applica
 
 **Live Demo:** [https://leelaprasadpaila.github.io/Adventure_World_Website-Angular/](https://leelaprasadpaila.github.io/Adventure_World_Website-Angular/)
 
+## Screenshots
+
+### Home & Split Hero
+![A-World India Home Page](screenshots/home.png)
+
+### Expeditions Explorer (INR Pricing & Filters)
+![A-World India Expeditions Page](screenshots/services.png)
+
+### Booking & Callback Inquiry
+![A-World India Contact Page](screenshots/contact.png)
+
 ## Features
 
 - **Dynamic Header & Hero** (`HeaderComponent`): Sticky glassmorphic navbar with active route highlighting, responsive mobile drawer, full-bleed hero banner on Home, and contextual page headers on inner routes.
