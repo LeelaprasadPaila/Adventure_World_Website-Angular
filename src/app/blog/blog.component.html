@@ -1,11 +1,99 @@
-<div class="blog_section layout_padding">
-    <div class="container">
-        <h1 class="blog_taital">See Our Video</h1>
-        <p class="blog_text">Witness the world through my captivating videos, where ordinary moments transform into extraordinary experiences.</p>
-        <div class="play_icon_main">
-            <div class="play_icon">
-                <a href="#"><img src="../../assets/images/play-icon.png"></a>
-            </div>
-        </div>
+<!-- Featured Video Reel -->
+<section class="video-feature">
+  <div class="container video-feature-inner">
+    <span class="section-eyebrow">India Expedition Film</span>
+    <h2>See Our Adventure Reel</h2>
+    <p>
+      From roaring Ganga rapids in Rishikesh to soaring above Bir Billing and diving in the Andaman
+      Islands—witness India's wildest trails in motion.
+    </p>
+    <button type="button" class="play-btn" (click)="openVideoModal()" aria-label="Play expedition video">
+      <img src="assets/images/play-icon.png" alt="Play" />
+    </button>
+  </div>
+</section>
+
+<!-- Travel Journal -->
+<section class="section-pad">
+  <div class="container">
+    <div class="journal-header">
+      <div>
+        <span class="section-eyebrow">Field Notes</span>
+        <h2 class="section-title">Indian Trail Stories &amp; Prep Guides</h2>
+      </div>
+      <div class="category-pills">
+        <button
+          type="button"
+          *ngFor="let cat of categories"
+          class="pill-btn"
+          [class.active]="selectedCategory === cat"
+          (click)="selectedCategory = cat"
+        >
+          {{ cat }}
+        </button>
+      </div>
     </div>
+
+    <div class="posts-grid">
+      <article class="post-card" *ngFor="let post of filteredPosts">
+        <div class="post-media">
+          <img [src]="post.image" [alt]="post.title" />
+          <span class="post-cat">{{ post.category }}</span>
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <span>{{ post.date }}</span>
+            <span>&bull;</span>
+            <span>{{ post.readTime }}</span>
+          </div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt }}</p>
+          <div class="post-footer">
+            <span class="author-tag">By {{ post.author }}</span>
+            <button type="button" class="read-btn" (click)="openPost(post)">Read Story &rarr;</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Story Reader Modal -->
+<div class="modal-backdrop" *ngIf="activePost as post" (click)="closePost()">
+  <div class="modal-card story-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closePost()" aria-label="Close modal">&times;</button>
+    <div class="story-hero">
+      <img [src]="post.image" [alt]="post.title" />
+    </div>
+    <div class="story-body">
+      <span class="section-eyebrow">{{ post.category }} &bull; {{ post.readTime }}</span>
+      <h2>{{ post.title }}</h2>
+      <p class="story-byline">By {{ post.author }} &bull; {{ post.date }}</p>
+      <p *ngFor="let para of post.body" class="story-para">{{ para }}</p>
+      <div class="story-actions">
+        <a [routerLink]="['/services']" class="btn btn-primary" (click)="closePost()">Explore India Trips</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Video Modal -->
+<div class="modal-backdrop" *ngIf="isVideoModalOpen" (click)="closeVideoModal()">
+  <div class="modal-card video-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closeVideoModal()" aria-label="Close modal">&times;</button>
+    <div class="story-hero">
+      <img src="assets/images/rafting-rishikesh.jpg" alt="Rishikesh Expedition Reel" />
+    </div>
+    <div class="story-body">
+      <span class="section-eyebrow">India Dispatch &bull; 2:14</span>
+      <h2>2026 Himalayas to Andaman Reel</h2>
+      <p class="story-para">
+        Filmed on location across Rishikesh, Bir Billing, Spiti Valley, and Havelock Island by our
+        expedition crew. Ready to join the next batch?
+      </p>
+      <div class="story-actions">
+        <a [routerLink]="['/contactus']" class="btn btn-primary" (click)="closeVideoModal()">Join Next Departure</a>
+      </div>
+    </div>
+  </div>
 </div>

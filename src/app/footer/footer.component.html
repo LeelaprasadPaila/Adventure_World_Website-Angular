@@ -1,37 +1,105 @@
-<div class="footer_section layout_padding">
-    <div class="container">
-        <div class="input_btn_main">
-            <input type="text" class="mail_text" placeholder="Enter your email" name="Enter your email">
-            <div class="subscribe_bt"><a href="contact.html">SEND</a></div>
+<footer class="site-footer">
+  <div class="container">
+    <!-- Newsletter Card -->
+    <div class="newsletter-card">
+      <div class="newsletter-copy">
+        <span class="section-eyebrow">India Trail Dispatches</span>
+        <h3>Get Seasonal Treks &amp; Early-Bird INR Deals</h3>
+        <p>Join 10,000+ Indian explorers receiving batch alerts, weather windows, and group discounts.</p>
+      </div>
+      <form class="newsletter-form" (ngSubmit)="onSubscribe()" novalidate>
+        <div class="input-group">
+          <input
+            type="email"
+            name="newsletterEmail"
+            [(ngModel)]="newsletterEmail"
+            placeholder="Enter your email address"
+            aria-label="Email address for newsletter"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
         </div>
-        <div class="location_main">
-            <div class="call_text"><img src="../../assets/images/call-icon.png"></div>
-            <div class="call_text"><a href="#">Call +91 9700651322</a></div>
-            <div class="call_text"><img src="../../assets/images/mail-icon.png"></div>
-            <div class="call_text"><a href="#">pailaleelaprasad@gmail.com</a></div>
-        </div>
-        <div class="social_icon">
-            <ul>
-                <li>
-                    <a href="https://www.facebook.com"><img src="../../assets/images/fb-icon.png"></a>
-                </li>
-                <li>
-                    <a href="https://www.twitter.com"><img src="../../assets/images/twitter-icon.png"></a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com"><img src="../../assets/images/linkedin-icon.png"></a>
-                </li>
-                <li>
-                    <a href="https://www.instagram.com"><img src="../../assets/images/instagram-icon.png"></a>
-                </li>
-            </ul>
-        </div>
+        <p class="form-feedback success" *ngIf="subscribed">
+          You're in! Watch your inbox for upcoming Himalayan &amp; coastal batch alerts.
+        </p>
+        <p class="form-feedback error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+      </form>
     </div>
-</div>
 
+    <!-- Main Footer Grid -->
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a [routerLink]="['/']" aria-label="A-World Home">
+          <img src="assets/images/logo.png" alt="A-World Logo" class="footer-logo" />
+        </a>
+        <p>
+          India's curated adventure collective—running certified rafting, trekking, paragliding,
+          camping, and scuba expeditions across 10+ iconic hubs.
+        </p>
+        <div class="social-links">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <img src="assets/images/fb-icon.png" alt="Facebook" />
+          </a>
+          <a href="https://www.twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+            <img src="assets/images/twitter-icon.png" alt="Twitter" />
+          </a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <img src="assets/images/linkedin-icon.png" alt="LinkedIn" />
+          </a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <img src="assets/images/instagram-icon.png" alt="Instagram" />
+          </a>
+        </div>
+      </div>
 
-<div class="copyright_section">
-    <div class="container">
-        <p class="copyright_text">2023 All Rights Reserved. Design by <a href="https://www.youtube.com/@rockyleela">Rocky Leela</a></p>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a [routerLink]="['/']">Home</a></li>
+          <li><a [routerLink]="['/about']">About Us</a></li>
+          <li><a [routerLink]="['/services']">All India Expeditions</a></li>
+          <li><a [routerLink]="['/blog']">Journal &amp; Video</a></li>
+          <li><a [routerLink]="['/contactus']">Contact &amp; Booking</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top Indian Hubs</h4>
+        <ul>
+          <li><a [routerLink]="['/services']" [queryParams]="{ category: 'Rafting' }">Rishikesh Rafting</a></li>
+          <li><a [routerLink]="['/services']" [queryParams]="{ category: 'Paragliding' }">Bir Billing Paragliding</a></li>
+          <li><a [routerLink]="['/services']" [queryParams]="{ category: 'Trekking' }">Hampta Pass &amp; Kedarkantha</a></li>
+          <li><a [routerLink]="['/services']" [queryParams]="{ category: 'Scuba' }">Andaman Scuba Diving</a></li>
+          <li><a [routerLink]="['/services']" [queryParams]="{ category: 'Camping' }">Spiti &amp; Jaisalmer Camps</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>India Trip Desk</h4>
+        <ul class="contact-list">
+          <li>
+            <img src="assets/images/call-icon.png" alt="" />
+            <a href="tel:+919700651322">+91 9700651322</a>
+          </li>
+          <li>
+            <img src="assets/images/mail-icon.png" alt="" />
+            <a href="mailto:pailaleelaprasad@gmail.com">pailaleelaprasad&#64;gmail.com</a>
+          </li>
+          <li>
+            <img src="assets/images/map-icon.png" alt="" />
+            <span>Rishikesh, Manali &amp; Leh Basecamps</span>
+          </li>
+        </ul>
+      </div>
     </div>
-</div>
+
+    <div class="footer-bottom">
+      <p>
+        &copy; {{ currentYear }} A-World India Expeditions. All Rights Reserved. Designed by
+        <a href="https://www.youtube.com/@rockyleela" target="_blank" rel="noopener noreferrer">Rocky Leela</a>.
+      </p>
+    </div>
+  </div>
+</footer>

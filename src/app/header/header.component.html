@@ -1,41 +1,129 @@
-<div class="header_section">
-    <div class="header_main">
-        <div class="mobile_menu">
-            <nav class="navbar navbar-expand-lg navbar-light bg-light">
-                <div class="logo_mobile">
-                    <a [routerLink]="['/']"><img src="../../assets/images/logo.png"></a>
-                </div>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-              <span class="navbar-toggler-icon"></span>
-              </button>
-            </nav>
+<header class="site-header" [class.is-home]="isHome" [class.is-inner]="!isHome">
+  <!-- Floating Pill Navbar -->
+  <div class="nav-wrapper">
+    <nav class="navbar-pill" aria-label="Primary Navigation">
+      <a class="brand" [routerLink]="['/']" (click)="closeMobileMenu()" aria-label="A-World India Home">
+        <img src="assets/images/logo.png" alt="A-World Logo" class="brand-logo" />
+        <span class="brand-tag">INDIA</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="isMobileMenuOpen"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="bar" [class.open]="isMobileMenuOpen"></span>
+        <span class="bar" [class.open]="isMobileMenuOpen"></span>
+        <span class="bar" [class.open]="isMobileMenuOpen"></span>
+      </button>
+
+      <div class="nav-links" [class.open]="isMobileMenuOpen">
+        <a
+          [routerLink]="['/']"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMobileMenu()"
+        >Home</a>
+        <a [routerLink]="['/about']" routerLinkActive="active" (click)="closeMobileMenu()">About</a>
+        <a [routerLink]="['/services']" routerLinkActive="active" (click)="closeMobileMenu()">Expeditions</a>
+        <a [routerLink]="['/blog']" routerLinkActive="active" (click)="closeMobileMenu()">Journal</a>
+        <a [routerLink]="['/contactus']" routerLinkActive="active" (click)="closeMobileMenu()">Contact</a>
+        <a [routerLink]="['/contactus']" class="btn btn-primary nav-cta" (click)="closeMobileMenu()">
+          Book Now
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Dramatic Split Hero on Home -->
+  <section class="hero-banner" *ngIf="isHome">
+    <div class="container hero-split">
+      <!-- Left Column: Copy, Finder & Trust -->
+      <div class="hero-left">
+        <span class="hero-badge">India's #1 Curated Adventure Collective</span>
+        <h1 class="hero-title">
+          Conquer Wild <span class="text-gradient">India</span>
+        </h1>
+        <p class="hero-subtitle">
+          From Rishikesh whitewater rapids and Bir Billing skies to Hampta Pass ridges and Andaman reefs—experience
+          India's rawest thrills with certified expedition leaders.
+        </p>
+
+        <form class="hero-finder" (ngSubmit)="onQuickSearch()">
+          <input
+            type="text"
+            name="quickQuery"
+            [(ngModel)]="quickQuery"
+            placeholder="Where to? (Rishikesh, Spiti, Ladakh...)"
+            aria-label="Search Indian destinations"
+          />
+          <select name="quickCategory" [(ngModel)]="quickCategory" aria-label="Activity category">
+            <option value="All">All Adventures</option>
+            <option value="Rafting">River Rafting</option>
+            <option value="Trekking">Himalayan Trek</option>
+            <option value="Paragliding">Paragliding</option>
+            <option value="Camping">Desert &amp; Camp</option>
+            <option value="Scuba">Scuba Diving</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Find Trips</button>
+        </form>
+
+        <div class="hero-trust">
+          <div class="trust-pill"><strong>10+</strong> Hubs</div>
+          <div class="trust-pill">From <strong>₹2,499</strong></div>
+          <div class="trust-pill"><strong>15K+</strong> Explorers</div>
+          <div class="trust-pill"><strong>4.9★</strong> Rated</div>
         </div>
-        <div class="container-fluid">
-            <div class="logo">
-                <a href="index.html"><img src="../../assets/images/logo.png"></a>
+      </div>
+
+      <!-- Right Column: Interactive Featured Expedition Card -->
+      <div class="hero-right" *ngIf="spotlights[activeSpotlightIndex] as spot">
+        <div class="spotlight-card">
+          <div class="spotlight-media">
+            <img [src]="spot.image" [alt]="spot.title" />
+            <span class="spot-tag">{{ spot.tag }}</span>
+            <span class="spot-price">{{ spot.price }}</span>
+          </div>
+          <div class="spotlight-body">
+            <span class="spot-loc">{{ spot.location }} &bull; {{ spot.duration }}</span>
+            <h3>{{ spot.title }}</h3>
+            <div class="spotlight-footer">
+              <a
+                [routerLink]="['/services']"
+                [queryParams]="{ category: spot.category }"
+                class="btn btn-primary btn-spot"
+              >
+                Explore Trip &rarr;
+              </a>
+              <div class="spot-dots" aria-label="Switch featured expedition">
+                <button
+                  type="button"
+                  *ngFor="let item of spotlights; let i = index"
+                  class="spot-dot"
+                  [class.active]="i === activeSpotlightIndex"
+                  (click)="selectSpotlight(i)"
+                  [attr.aria-label]="'Show ' + item.title"
+                ></button>
+              </div>
             </div>
-            <div class="menu_main">
-                <ul>
-                    <li class="active"><a [routerLink]="['/']">Home</a></li>
-                    <li><a [routerLink]="['/about']">About</a></li>
-                    <li><a [routerLink]="['/services']">Services</a></li>
-                    <li><a [routerLink]="['/blog']">Blog</a></li>
-                    <li><a [routerLink]="['/contactus']">Contact us</a></li>
-                </ul>
-            </div>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="banner_section layout_padding">
-        <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <div class="container">
-                        <h1 class="banner_taital">Adventure</h1>
-                        <p class="banner_text">Embarking on adventures enriches life with extraordinary experiences and unforgettable memories.</p>
-                        <div class="read_bt"><a [routerLink]="['/contactus']">Get A Quote</a></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+  </section>
+
+  <!-- Inner Route Page Banner -->
+  <section class="page-banner" *ngIf="!isHome">
+    <div class="container page-banner-content">
+      <div class="breadcrumb">
+        <a [routerLink]="['/']">Home</a>
+        <span>/</span>
+        <span>{{ currentMeta.eyebrow }}</span>
+      </div>
+      <h1 class="page-title">{{ currentMeta.title }}</h1>
+      <p class="page-subtitle">{{ currentMeta.subtitle }}</p>
     </div>
-</div>
+  </section>
+</header>

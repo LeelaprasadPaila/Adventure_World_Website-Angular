@@ -1,139 +1,198 @@
-<div class="services_section layout_padding">
-    <div class="container">
-        <h1 class="services_taital">Services </h1>
-        <p class="services_text">An adventure website offers a plethora of exciting and awe-inspiring experiences, from thrilling outdoor activities to immersive cultural explorations. With a range of meticulously designed packages and expert guides, it ensures every adventurer's
-            journey is truly exceptional and unforgettable.</p>
-        <div class="services_section_2">
-            <div class="row">
-                <div class="col-md-4">
-                    <div><img src="../../assets/images/img-1.png" class="services_img"></div>
-                    <div class="btn_main"><a href="services.html">Rafting</a></div>
-                </div>
-                <div class="col-md-4">
-                    <div><img src="../../assets/images/img-2.png" class="services_img"></div>
-                    <div class="btn_main active"><a href="services.html">Hiking</a></div>
-                </div>
-                <div class="col-md-4">
-                    <div><img src="../../assets/images/img-3.png" class="services_img"></div>
-                    <div class="btn_main"><a href="services.html">Camping </a></div>
-                </div>
-            </div>
-        </div>
+<!-- Featured Indian Expeditions -->
+<section class="section-pad services-preview">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="section-eyebrow">Pan-India Adventures</span>
+        <h2 class="section-title">Trending Indian Expeditions</h2>
+        <p class="section-subtitle">
+          Handpicked high-thrill adventures across the Himalayas, Thar Desert, and Andaman Islands—all priced transparently in INR.
+        </p>
+      </div>
+      <a [routerLink]="['/services']" class="btn btn-outline">View All 9 Trips</a>
     </div>
-</div>
 
-
-<div class="about_section layout_padding">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-6">
-                <div class="about_taital_main">
-                    <h1 class="about_taital">About Us</h1>
-                    <p class="about_text">At our adventure website, we're a team of passionate explorers dedicated to unlocking the thrill of discovery. We believe in making every moment count, offering a diverse range of expeditions that cater to both seasoned adventurers
-                        and those new to the thrill of exploration. Join us as we journey through breathtaking landscapes, delve into vibrant cultures, and create memories that last a lifetime. Welcome to a world where every step is an extraordinary adventure.
-                    </p>
-                    <div class="readmore_bt"><a href="about.html">Read More</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 padding_right_2">
-                <div><img src="../../assets/images/about1-img.png" class="about_img"></div>
-            </div>
+    <div class="cards-grid">
+      <article class="service-card" *ngFor="let service of featuredServices">
+        <div class="card-media">
+          <img [src]="service.image" [alt]="service.title" />
+          <span class="card-badge">{{ service.difficulty }}</span>
+          <span class="card-location">{{ service.location }}</span>
         </div>
-    </div>
-</div>
-
-
-<div class="blog_section layout_padding">
-    <div class="container">
-        <h1 class="blog_taital">See Our Video</h1>
-        <p class="blog_text">Witness the world through my captivating videos, where ordinary moments transform into extraordinary experiences.</p>
-        <div class="play_icon_main">
-            <div class="play_icon">
-                <a href="#"><img src="../../assets/images/play-icon.png"></a>
-            </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span>{{ service.duration }}</span>
+            <span class="price-tag">From {{ service.priceFrom }}</span>
+          </div>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.summary }}</p>
+          <a
+            [routerLink]="['/services']"
+            [queryParams]="{ category: service.category }"
+            class="card-link"
+          >
+            Explore {{ service.category }} &rarr;
+          </a>
         </div>
+      </article>
     </div>
-</div>
+  </div>
+</section>
 
+<!-- About Preview Section -->
+<section class="section-pad about-preview">
+  <div class="container about-grid">
+    <div class="about-copy">
+      <span class="section-eyebrow">Built For India</span>
+      <h2 class="section-title">Real Thrills. Zero Compromise on Safety.</h2>
+      <p>
+        Born in the Himalayan foothills, A-World India brings together certified NIM &amp; IMF mountaineers,
+        swiftwater rescue captains, and PADI dive masters to run unforgettable small-group departures.
+      </p>
+      <ul class="check-list">
+        <li>NIM / IMF &amp; Wilderness First Responder (WFR) certified trek leaders</li>
+        <li>Oximeters, oxygen cylinders &amp; satellite SOS on all high-altitude routes</li>
+        <li>All forest permits, technical gear, and hot Indian trail meals included</li>
+      </ul>
+      <div class="about-actions">
+        <a [routerLink]="['/about']" class="btn btn-secondary">Meet Our Guides</a>
+        <a [routerLink]="['/contactus']" class="btn btn-outline">Plan Custom Trip</a>
+      </div>
+    </div>
 
-<div class="client_section layout_padding">
-    <div class="container">
-        <h1 class="client_taital">Testimonial</h1>
-        <div class="client_section_2">
-            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-                <ol class="carousel-indicators">
-                    <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-                    <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-                    <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-                </ol>
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <div class="client_main">
-                            <div class="box_left">
-                                <p class="lorem_text">Unforgettable doesn't even begin to describe the adventure I had with this website. From heart-pounding hikes to cultural immersion, every moment was curated to perfection. They turned my dream into reality.</p>
-                            </div>
-                            <div class="box_right">
-                                <div class="client_taital_left">
-                                    <div class="client_img"><img src="../../assets/images/client-img2.png"></div>
-                                    <div class="quick_icon"><img src="../../assets/images/quick-icon.png"></div>
-                                </div>
-                                <div class="client_taital_right">
-                                    <h4 class="client_name">Tony Stark</h4>
-                                    <p class="customer_text">Customer</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="client_main">
-                            <div class="box_left">
-                                <p class="lorem_text">As an avid traveler, I've seen it all, but the experiences I had through this adventure website were on a whole new level. Professionalism, excitement, and authenticity blended seamlessly for an unparalleled journey.</p>
-                            </div>
-                            <div class="box_right">
-                                <div class="client_taital_left">
-                                    <div class="client_img"><img src="../../assets/images/client-img1.png"></div>
-                                    <div class="quick_icon"><img src="../../assets/images/quick-icon.png"></div>
-                                </div>
-                                <div class="client_taital_right">
-                                    <h4 class="client_name">Rosy</h4>
-                                    <p class="customer_text">Customer 2</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <div class="client_main">
-                            <div class="box_left">
-                                <p class="lorem_text">I was hesitant at first, but booking with this adventure website was the best decision. Their team's dedication and the connections I made with fellow adventurers made every second truly exceptional. Can't wait to return!</p>
-                            </div>
-                            <div class="box_right">
-                                <div class="client_taital_left">
-                                    <div class="client_img"><img src="../../assets/images/client-img.png"></div>
-                                    <div class="quick_icon"><img src="../../assets/images/quick-icon.png"></div>
-                                </div>
-                                <div class="client_taital_right">
-                                    <h4 class="client_name">Rocky</h4>
-                                    <p class="customer_text">Customer 3</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <div class="about-visual">
+      <img src="assets/images/about-india.jpg" alt="Indian Himalayan expedition crew" class="about-img" />
+      <div class="floating-stat">
+        <strong>12+ Years</strong>
+        <span>Across 10+ Indian States</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Highlight Section -->
+<section class="video-section">
+  <div class="container video-inner">
+    <span class="section-eyebrow">In Motion</span>
+    <h2>Watch India In Full Throttle</h2>
+    <p>
+      From roaring Ganga rapids in Rishikesh to soaring above Bir Billing at sunset—step inside our
+      2026 expedition reel.
+    </p>
+    <button type="button" class="play-trigger" (click)="openVideoModal()" aria-label="Watch expedition video">
+      <img src="assets/images/play-icon.png" alt="Play Video" />
+    </button>
+    <span class="play-caption">Play 2026 India Showreel</span>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section
+  class="section-pad testimonial-section"
+  (mouseenter)="stopAutoSlide()"
+  (mouseleave)="startAutoSlide()"
+>
+  <div class="container">
+    <div class="testimonial-header">
+      <span class="section-eyebrow">Explorer Reviews</span>
+      <h2 class="section-title">Stories From The Trail</h2>
+    </div>
+
+    <div class="testimonial-card" *ngIf="testimonials[activeTestimonialIndex] as current">
+      <div class="quote-content">
+        <img src="assets/images/quick-icon.png" alt="" class="quote-mark" />
+        <p class="quote-text">{{ current.quote }}</p>
+        <div class="quote-trip">Expedition: {{ current.trip }}</div>
+      </div>
+
+      <div class="quote-author">
+        <img [src]="current.avatar" [alt]="current.name" class="author-avatar" />
+        <div>
+          <h4>{{ current.name }}</h4>
+          <span>{{ current.role }}</span>
         </div>
+      </div>
     </div>
-</div>
 
-
-<div class="choose_section layout_padding">
-    <div class="container">
-        <h1 class="choose_taital">Why Choose Us</h1>
-        <p class="choose_text">Choose us for your adventure needs because we're not just another platform; we're a gateway to extraordinary experiences tailored to your passions, led by experts who share your enthusiasm for exploration. With our commitment to safety, sustainability,
-            and creating memories, you're not just a traveler – you're an integral part of our adventure community. </p>
-        <div class="read_bt_1"><a href="#">Read More</a></div>
-        <div class="newsletter_box">
-            <h1 class="let_text">Let Start Talk with Us</h1>
-            <div class="getquote_bt"><a [routerLink]="['/contactus']">Contact</a></div>
-        </div>
+    <div class="carousel-controls">
+      <button type="button" class="ctrl-btn" (click)="prevTestimonial()" aria-label="Previous testimonial">
+        &larr;
+      </button>
+      <div class="carousel-dots">
+        <button
+          type="button"
+          *ngFor="let item of testimonials; let i = index"
+          class="dot"
+          [class.active]="i === activeTestimonialIndex"
+          (click)="selectTestimonial(i)"
+          [attr.aria-label]="'Show testimonial ' + (i + 1)"
+        ></button>
+      </div>
+      <button type="button" class="ctrl-btn" (click)="nextTestimonial()" aria-label="Next testimonial">
+        &rarr;
+      </button>
     </div>
+  </div>
+</section>
+
+<!-- Why Choose Us + CTA Banner -->
+<section class="section-pad choose-section">
+  <div class="container">
+    <div class="choose-header">
+      <span class="section-eyebrow">The A-World Edge</span>
+      <h2 class="section-title">Why 15,000+ Explorers Trust Us</h2>
+      <p class="section-subtitle">
+        Transparent INR pricing, vetted local basecamps, and obsessive safety standards on every departure.
+      </p>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <span class="pillar-num">01</span>
+        <h3>Certified Indian Guides</h3>
+        <p>Every trek &amp; river crew is trained at NIM, ABVIMAS, or certified by PADI &amp; Rescue 3 International.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">02</span>
+        <h3>Zero Hidden Charges</h3>
+        <p>Forest entry fees, camping gear, life jackets, and freshly cooked camp meals are baked into the price.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-num">03</span>
+        <h3>Flexible Group Batches</h3>
+        <p>Join weekend fixed departures from Delhi, Mumbai &amp; Bengaluru—or book private custom dates.</p>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>Ready for Your Next Indian Adventure?</h3>
+        <p>Tell us your dates and group size—get a custom INR itinerary within 24 hours.</p>
+      </div>
+      <a [routerLink]="['/contactus']" class="btn btn-primary">Plan My Trip</a>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div class="modal-backdrop" *ngIf="isVideoModalOpen" (click)="closeVideoModal()">
+  <div class="modal-card video-modal" (click)="$event.stopPropagation()">
+    <button type="button" class="modal-close" (click)="closeVideoModal()" aria-label="Close modal">&times;</button>
+    <div class="video-modal-hero">
+      <img src="assets/images/rafting-rishikesh.jpg" alt="Rishikesh Whitewater Highlight" />
+      <div class="video-overlay-badge">India 2026 Showreel &bull; 2:14</div>
+    </div>
+    <div class="video-modal-body">
+      <span class="section-eyebrow">Field Dispatch</span>
+      <h3>Himalayas to Andaman — 2026 Highlights</h3>
+      <p>
+        Relive the adrenaline of Class IV rapids in Rishikesh, soaring above Bir Billing, and camping
+        under the Spiti Milky Way. Pick your next batch today!
+      </p>
+      <div class="modal-actions">
+        <a [routerLink]="['/services']" class="btn btn-primary" (click)="closeVideoModal()">Explore All Trips</a>
+        <a [routerLink]="['/blog']" class="btn btn-outline" (click)="closeVideoModal()">Read Trail Stories</a>
+      </div>
+    </div>
+  </div>
 </div>

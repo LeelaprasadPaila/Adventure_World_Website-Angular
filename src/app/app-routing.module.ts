@@ -7,15 +7,16 @@ import { BlogComponent } from './blog/blog.component';
 import { ContactusComponent } from './contactus/contactus.component';
 
 const routes: Routes = [
-  {path:'', component:HomeComponent},
-  {path:'about', component:AboutComponent},
-  {path:'services', component:ServicesComponent},
-  {path:'blog', component:BlogComponent},
-  {path:'contactus', component:ContactusComponent}
+  { path: '', component: HomeComponent, title: 'A-World | Adventure World Expeditions' },
+  { path: 'about', component: AboutComponent, title: 'About Us | A-World' },
+  { path: 'services', component: ServicesComponent, title: 'Expeditions & Services | A-World' },
+  { path: 'blog', component: BlogComponent, title: 'Journal & Video | A-World' },
+  { path: 'contactus', component: ContactusComponent, title: 'Contact Us | A-World' },
+  { path: '**', redirectTo: '' }
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { scrollPositionRestoration: 'enabled' })],
   exports: [RouterModule]
 })
 export class AppRoutingModule { }

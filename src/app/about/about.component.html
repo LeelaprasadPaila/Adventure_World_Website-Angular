@@ -1,18 +1,89 @@
-<div class="about_section layout_padding">
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-6">
-                <div class="about_taital_main">
-                    <h1 class="about_taital">About Us</h1>
-                    <p class="about_text">At our adventure website, we're a team of passionate explorers dedicated to unlocking the thrill of discovery. We believe in making every moment count, offering a diverse range of expeditions that cater to both seasoned adventurers
-                        and those new to the thrill of exploration. Join us as we journey through breathtaking landscapes, delve into vibrant cultures, and create memories that last a lifetime. Welcome to a world where every step is an extraordinary adventure.
-                    </p>
-                    <div class="readmore_bt"><a [routerLink]="['/about']">Read More</a></div>
-                </div>
-            </div>
-            <div class="col-md-6 padding_right_2">
-                <div><img src="../../assets/images/about1-img.png" class="about_img"></div>
-            </div>
-        </div>
+<section class="section-pad">
+  <div class="container about-hero-grid">
+    <div class="about-copy">
+      <span class="section-eyebrow">Our Story</span>
+      <h2 class="section-title">Crafted in India for Fearless Explorers</h2>
+      <p>
+        From the roaring rapids of Rishikesh to the 14,100 ft passes of Himachal and the coral gardens
+        of Havelock Island, A-World India curates authentic outdoor journeys that respect both nature and
+        local mountain communities.
+      </p>
+      <p>
+        Whether it's your first weekend camp or a week-long Spiti Valley expedition, our certified Indian
+        guides handle every permit, meal, and safety check so you can focus on the thrill.
+      </p>
+      <div class="about-cta">
+        <a [routerLink]="['/services']" class="btn btn-primary">Explore India Trips</a>
+        <a [routerLink]="['/contactus']" class="btn btn-outline">Talk to Our Desk</a>
+      </div>
     </div>
-</div>
+    <div class="about-media">
+      <img src="assets/images/about-india.jpg" alt="A-World India expedition guides" />
+    </div>
+  </div>
+</section>
+
+<section class="section-pad values-section">
+  <div class="container">
+    <div class="center-header">
+      <span class="section-eyebrow">What Guides Us</span>
+      <h2 class="section-title">Our Core Expedition Standards</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>Safety Without Compromise</h3>
+        <p>Every trek leader is NIM/WFR certified and carries oximeters, oxygen cylinders, and first-aid kits.</p>
+      </div>
+      <div class="value-card">
+        <h3>Green Trails Pledge</h3>
+        <p>Zero single-use plastics, eco-friendly camp kitchens, and local porters paid fair living wages.</p>
+      </div>
+      <div class="value-card">
+        <h3>Small-Group Camaraderie</h3>
+        <p>Batches capped at 12–14 travelers so everyone gets personal coaching and genuine trail bonds.</p>
+      </div>
+      <div class="value-card">
+        <h3>All-Inclusive INR Pricing</h3>
+        <p>Forest permits, technical gear, and nutritious Indian camp meals are included—no surprise add-ons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="center-header">
+      <span class="section-eyebrow">The Crew</span>
+      <h2 class="section-title">Meet Your Lead Guides</h2>
+      <p class="section-subtitle">
+        Certified mountaineers, river captains, and tandem pilots who know India's wildest corners by heart.
+      </p>
+    </div>
+
+    <div class="guides-grid">
+      <article class="guide-card" *ngFor="let guide of guides">
+        <img [src]="guide.avatar" [alt]="guide.name" class="guide-avatar" />
+        <span class="guide-exp">{{ guide.experience }}</span>
+        <h3>{{ guide.name }}</h3>
+        <p class="guide-role">{{ guide.role }}</p>
+        <p class="guide-spec">{{ guide.specialty }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad timeline-section">
+  <div class="container">
+    <div class="center-header">
+      <span class="section-eyebrow">Our Journey</span>
+      <h2 class="section-title">Milestones Across India</h2>
+    </div>
+    <div class="timeline-grid">
+      <div class="milestone-card" *ngFor="let item of milestones">
+        <span class="milestone-year">{{ item.year }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.detail }}</p>
+      </div>
+    </div>
+  </div>
+</section>

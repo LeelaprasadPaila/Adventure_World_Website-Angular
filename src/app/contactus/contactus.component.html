@@ -1,20 +1,130 @@
-<div class="contact_section layout_padding">
-    <div class="container">
-        <h1 class="contact_taital">Request A Call Back</h1>
-        <div class="email_text">
-            <div class="form-group">
-                <input type="text" class="email-bt" placeholder="Name" name="Email">
-            </div>
-            <div class="form-group">
-                <input type="text" class="email-bt" placeholder="Phone Numbar" name="Email">
-            </div>
-            <div class="form-group">
-                <input type="text" class="email-bt" placeholder="Email" name="Email">
-            </div>
-            <div class="form-group">
-                <textarea class="massage-bt" placeholder="Massage" rows="5" id="comment" name="Massage"></textarea>
-            </div>
-            <div class="send_btn"><a href="#">SEND</a></div>
+<section class="section-pad">
+  <div class="container contact-grid">
+    <!-- Info Sidebar -->
+    <aside class="contact-info">
+      <span class="section-eyebrow">India Expedition Desk</span>
+      <h2 class="section-title">Book Your Next Indian Thrill</h2>
+      <p class="info-lead">
+        Planning a weekend batch from Delhi, Bengaluru, or Mumbai, or a private Himalayan trek?
+        Our local trip planners will customize your itinerary and INR quote within 24 hours.
+      </p>
+
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-icon">
+            <img src="assets/images/call-icon.png" alt="Phone" />
+          </div>
+          <div>
+            <h4>Call / WhatsApp</h4>
+            <a href="tel:+919700651322">+91 9700651322</a>
+          </div>
         </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <img src="assets/images/mail-icon.png" alt="Email" />
+          </div>
+          <div>
+            <h4>Email Desk</h4>
+            <a href="mailto:pailaleelaprasad@gmail.com">pailaleelaprasad&#64;gmail.com</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">
+            <img src="assets/images/map-icon.png" alt="Basecamps" />
+          </div>
+          <div>
+            <h4>Indian Basecamps</h4>
+            <span>Rishikesh, Manali &amp; Leh (7 AM – 9 PM IST)</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <ng-container *ngIf="!submittedData; else confirmationView">
+        <h3>Request A Call Back</h3>
+        <p class="form-sub">Fill in your details below and we'll confirm batch availability &amp; INR pricing.</p>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Full Name *</label>
+              <input id="name" type="text" formControlName="name" placeholder="Aarav Sharma" />
+              <span class="err-msg" *ngIf="isInvalid('name')">Please enter your name (at least 2 characters).</span>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Phone / WhatsApp *</label>
+              <input id="phone" type="tel" formControlName="phone" placeholder="+91 9700651322" />
+              <span class="err-msg" *ngIf="isInvalid('phone')">Enter a valid phone number.</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="email">Email Address *</label>
+              <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+              <span class="err-msg" *ngIf="isInvalid('email')">Enter a valid email address.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="expedition">Preferred Indian Expedition *</label>
+              <select id="expedition" formControlName="expedition">
+                <option *ngFor="let opt of expeditionOptions" [value]="opt">{{ opt }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="travelers">Group Size *</label>
+              <input id="travelers" type="number" min="1" max="30" formControlName="travelers" />
+              <span class="err-msg" *ngIf="isInvalid('travelers')">Choose between 1 and 30 travelers.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="preferredDate">Preferred Start Date</label>
+              <input id="preferredDate" type="date" formControlName="preferredDate" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message / Experience Level *</label>
+            <textarea
+              id="message"
+              rows="4"
+              formControlName="message"
+              placeholder="Share your pickup city (Delhi/Chandigarh/Manali), fitness level, or questions..."
+            ></textarea>
+            <span class="err-msg" *ngIf="isInvalid('message')">
+              Please share at least 10 characters so we can tailor your trip.
+            </span>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Send Booking Request</button>
+        </form>
+      </ng-container>
+
+      <ng-template #confirmationView>
+        <div class="confirmation-box" *ngIf="submittedData as data">
+          <span class="confirm-badge">Request Received</span>
+          <h3>Namaste, {{ data.name }}!</h3>
+          <p>
+            Our India expedition desk has logged your inquiry for <strong>{{ data.expedition }}</strong>
+            ({{ data.travelers }} traveler{{ data.travelers > 1 ? 's' : '' }}). We'll reach out at
+            <strong>{{ data.phone }}</strong> or <strong>{{ data.email }}</strong> within 24 hours.
+          </p>
+          <div class="confirm-summary">
+            <div><span>Expedition:</span> {{ data.expedition }}</div>
+            <div><span>Group Size:</span> {{ data.travelers }}</div>
+            <div *ngIf="data.preferredDate"><span>Target Date:</span> {{ data.preferredDate }}</div>
+          </div>
+          <button type="button" class="btn btn-outline" (click)="resetForm()">Send Another Inquiry</button>
+        </div>
+      </ng-template>
     </div>
-</div>
+  </div>
+</section>
